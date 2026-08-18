@@ -14,7 +14,7 @@ return [
     'hero_bg_image' => 'img/hero-bg.example.jpg',
 
     // Legendinha pequena acima do título (normalmente em caixa alta).
-    'eyebrow' => 'DEPUTADO BOTELHO 15650',
+    'eyebrow' => 'DEPUTADO PAULO 88990',
 
     // Título grande de abertura. Aceita a tag <br> pra forçar quebra de linha
     // (é o único campo desta lista que permite HTML — os outros são texto puro).
@@ -22,9 +22,9 @@ return [
 
     // Texto de apoio logo abaixo do título, antes do passo a passo (1. Escolha sua
     // foto / 2. Selecione uma moldura / 3. Baixe e compartilhe).
-    'lede' => 'Monte seu avatar de apoio, mostre com quem você caminha e leve o Botelho pro seu perfil!',
+    'lede' => 'Monte seu avatar de apoio, mostre com quem você caminha e leve o Paulo pro seu perfil!',
 
     // Texto do rodapé da página (nome do candidato, cargo, CNPJ da campanha etc.).
-    'footer_text' => 'Eduardo Botelho — Candidato a deputado estadual por Mato Grosso - CNPJ: 68.571.529/0001-07',
+    'footer_text' => 'Paulo — Candidato a deputado estadual por XXX - CNPJ: 00.000.000/0001-00',
 
 ];

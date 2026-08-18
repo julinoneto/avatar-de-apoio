@@ -36,21 +36,15 @@
 $FRAMES = [
     [
         'id'      => 'tocom',
-        'title'   => '#Tô com Botelho',
+        'title'   => '#Tô com Paulo',
         'overlay' => 'tocom.png',
         'thumb'   => 'tocom-thumb.jpg',
     ],
     [
         'id'      => 'deputado',
-        'title'   => 'Botelho 15650',
+        'title'   => 'Paulo',
         'overlay' => 'deputado.png',
         'thumb'   => 'deputado-thumb.jpg',
-    ],
-    [
-        'id'      => 'botjana',
-        'title'   => 'Botelho + Janaina Riva',
-        'overlay' => 'botjana.png',
-        'thumb'   => 'botjana-thumb.jpg',
     ],
 ];
 
