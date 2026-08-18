@@ -53,13 +53,18 @@ $framesForJs = array_map(function ($f) {
         'overlay' => asset_v($f['overlay_path']),
     ];
 }, $FRAMES);
+
+// Título usado no menu nativo de compartilhamento (navigator.share, só em celular) — o
+// mesmo texto do título grande da página (campo 'title' de config/site.php), mas em
+// texto puro (sem a tag <br>, que não faz sentido nesse contexto).
+$shareTitle = trim(strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', $SITE['title'])));
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sua foto com Botelho | Botelho 15650</title>
+<title><?php echo htmlspecialchars($SITE['page_title']); ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?php echo asset_v('style.css'); ?>">
@@ -158,6 +163,12 @@ $framesForJs = array_map(function ($f) {
   // Lista de molduras vinda de config/frames.php — o script.js lê isso em vez de ter
   // os caminhos das artes hardcoded. Adicionar/remover moldura = editar só o PHP.
   window.AVATAR_FRAMES = <?php echo json_encode($framesForJs, JSON_UNESCAPED_UNICODE); ?>;
+  // Textos de config/site.php usados pelo script.js no compartilhamento nativo
+  // (navigator.share, só em celular) — em vez de ficarem hardcoded ali.
+  window.AVATAR_SITE = <?php echo json_encode([
+      'share_title' => $shareTitle,
+      'share_text'  => $SITE['share_text'],
+  ], JSON_UNESCAPED_UNICODE); ?>;
 </script>
 <script src="<?php echo asset_v('script.js'); ?>"></script>
 </body>

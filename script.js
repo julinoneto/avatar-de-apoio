@@ -313,7 +313,7 @@
     // navigator.share — no iPhone, qualquer etapa assíncrona antes dessa chamada
     // faz o Safari "esquecer" que a ação veio de um toque do usuário e ele
     // recusa abrir o menu nativo, caindo direto no download simples.
-    var fileName = "avatar-com-botelho.png";
+    var fileName = "meu-avatar.png";
     var dataURL;
     try {
       renderFinal();
@@ -350,10 +350,11 @@
 
     if (isMobileDevice() && file && navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
+        var siteConfig = window.AVATAR_SITE || {};
         navigator.share({
           files: [file],
-          title: "Meu avatar com Botelho",
-          text: "Eu já tô com Botelho 15650. Agora faça seu avatar e entre nessa também! https://linktr.ee/eduardobotelhooficial"
+          title: siteConfig.share_title || document.title,
+          text: siteConfig.share_text || ""
         }).catch(function () {
           /* usuário cancelou o compartilhamento — não faz nada */
         });

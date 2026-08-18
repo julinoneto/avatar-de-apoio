@@ -46,6 +46,7 @@ $FRAMES = [
         'overlay' => 'deputado.png',
         'thumb'   => 'deputado-thumb.jpg',
     ],
+    
 ];
 
 return $FRAMES;

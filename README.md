@@ -132,11 +132,15 @@ grande ao lado do texto de abertura) também são configuráveis, sem precisar e
 | `title` | título grande de abertura (aceita `<br>` pra quebrar linha) | ex: "Compromisso&lt;br&gt;com você" |
 | `lede` | texto de apoio antes do passo a passo | ex: "Monte seu avatar de apoio..." |
 | `footer_text` | texto do rodapé da página | nome do candidato, cargo, CNPJ etc. |
+| `page_title` | título da aba do navegador | a tag `<title>` do HTML |
+| `share_text` | texto do compartilhamento no celular | menu nativo de compartilhamento (`navigator.share`), só em celular — bom lugar pra um link (linktree, site oficial etc.) |
 
 Pra trocar a imagem de destaque: coloque o novo arquivo em `img/` e atualize o caminho em
 `hero_bg_image`. Pra trocar qualquer um dos textos, é só editar a string correspondente —
-`eyebrow`, `lede` e `footer_text` são texto puro (sem HTML), e `title` é o único campo que
-aceita a tag `<br>` caso queira controlar a quebra de linha manualmente.
+`eyebrow`, `lede`, `footer_text`, `page_title` e `share_text` são texto puro (sem HTML), e
+`title` é o único campo que aceita a tag `<br>` caso queira controlar a quebra de linha
+manualmente. O título usado no compartilhamento pelo celular reaproveita esse mesmo campo
+`title` (sem a tag `<br>`), então não existe um campo separado pra ele.
 
 Isso torna o projeto reaproveitável pra qualquer outro candidato/campanha só trocando
 `config/frames.php` (molduras) e `config/site.php` (textos e imagem) — sem tocar em

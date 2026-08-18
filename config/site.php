@@ -27,4 +27,14 @@ return [
     // Texto do rodapé da página (nome do candidato, cargo, CNPJ da campanha etc.).
     'footer_text' => 'Paulo — Candidato a deputado estadual por Mato Grosso - CNPJ: 00.000.000/0001-00',
 
+    // Título da aba do navegador (a tag <title> do HTML).
+    'page_title' => 'Sua foto com Paulo | Paulo 88990',
+
+    // Texto que acompanha o compartilhamento pelo celular (menu nativo de compartilhamento
+    // — navigator.share; em desktop isso não é usado, o download é direto). O título usado
+    // nesse compartilhamento é o mesmo campo 'title' definido acima (sem a tag <br>). Bom
+    // lugar pra colocar um link (ex: linktree, site oficial) convidando quem recebeu a foto
+    // a fazer o avatar também.
+    'share_text' => 'Eu já tô com Paulo 88990. Agora faça seu avatar e entre nessa também!',
+
 ];
