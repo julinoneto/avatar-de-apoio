@@ -84,7 +84,7 @@ grande ao lado do texto de abertura) também são configuráveis, sem precisar e
 | Campo | O que é | Onde aparece |
 |---|---|---|
 | `hero_bg_image` | caminho da imagem de destaque | foto grande ao lado do texto de abertura |
-| `eyebrow` | legenda curta acima do título | ex: "DEPUTADO BOTELHO 15650" |
+| `eyebrow` | legenda curta acima do título | ex: "DEPUTADO PAULO" |
 | `title` | título grande de abertura (aceita `<br>` pra quebrar linha) | ex: "Compromisso&lt;br&gt;com você" |
 | `lede` | texto de apoio antes do passo a passo | ex: "Monte seu avatar de apoio..." |
 | `footer_text` | texto do rodapé da página | nome do candidato, cargo, CNPJ etc. |
