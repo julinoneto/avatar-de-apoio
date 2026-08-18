@@ -3,3 +3,13 @@ __MACOSX/
 *.log
 .vscode/
 .idea/
+
+# --- customização local (veja "Configuração inicial" no README) ---
+# Os arquivos reais de config e as imagens da campanha ficam de fora do controle de
+# versão de propósito, pra ninguém ter conflito ou levar sobrescrita ao atualizar o
+# projeto a partir do repositório original. Os arquivos *.example.* continuam
+# versionados normalmente e servem de modelo/demonstração.
+config/frames.php
+config/site.php
+img/frames/
+img/hero-bg.jpg

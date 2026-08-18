@@ -1,41 +1,56 @@
 <?php
 require_once __DIR__ . '/config/helpers.php';
-$FRAMES = require __DIR__ . '/config/frames.php';
-$SITE = require __DIR__ . '/config/site.php';
 
-// Só mantém no seletor as molduras cujos dois arquivos (arte + miniatura) realmente
-// existem dentro de img/frames/. Assim, se alguém apagar/renomear um PNG sem tirar o
-// item correspondente de config/frames.php, a moldura "quebrada" some da página sozinha
-// em vez de aparecer sem imagem.
-$FRAMES = array_values(array_filter($FRAMES, function ($f) {
-    $overlayOk = is_file(__DIR__ . '/img/frames/' . $f['overlay']);
-    $thumbOk   = is_file(__DIR__ . '/img/frames/' . $f['thumb']);
-    if (!$overlayOk || !$thumbOk) {
+// Escolhe o config real (fora do git, customização de cada instalação) se existir, ou
+// cai pro .example correspondente (esse sim versionado) — ver "Configuração inicial" no
+// README. As imagens seguem a MESMA escolha (real → img/frames/, example →
+// img/frames.example/): não misturamos as duas pastas por arquivo, pra que apagar um
+// PNG do seu config real realmente esconda a moldura, em vez dela reaparecer sozinha
+// com a arte de demonstração.
+$framesConfigPath = resolve_config_path(__DIR__ . '/config/frames.php', __DIR__ . '/config/frames.example.php');
+$FRAMES = require $framesConfigPath;
+$framesImgDir = (basename($framesConfigPath) === 'frames.example.php') ? 'img/frames.example/' : 'img/frames/';
+
+$sitePath = resolve_config_path(__DIR__ . '/config/site.php', __DIR__ . '/config/site.example.php');
+$SITE = require $sitePath;
+
+// Resolve os dois arquivos de cada moldura (arte + miniatura) dentro de $framesImgDir e
+// descarta quem não os tiver — assim uma moldura "quebrada" (arquivo apagado/renomeado
+// sem atualizar o config) some da página sozinha em vez de aparecer sem imagem.
+$FRAMES = array_values(array_filter(array_map(function ($f) use ($framesImgDir) {
+    $overlayPath = resolve_frame_asset($f['overlay'], $framesImgDir);
+    $thumbPath   = resolve_frame_asset($f['thumb'], $framesImgDir);
+    if (!$overlayPath || !$thumbPath) {
         error_log(sprintf(
-            'avatar-de-apoio: moldura "%s" ignorada — arquivo(s) ausente(s) em img/frames/ (%s%s).',
+            'avatar-de-apoio: moldura "%s" ignorada — arquivo(s) ausente(s) em %s (%s%s).',
             $f['id'],
-            $overlayOk ? '' : $f['overlay'] . ' ',
-            $thumbOk ? '' : $f['thumb']
+            $framesImgDir,
+            $overlayPath ? '' : $f['overlay'] . ' ',
+            $thumbPath ? '' : $f['thumb']
         ));
+        return null;
     }
-    return $overlayOk && $thumbOk;
-}));
+    $f['overlay_path'] = $overlayPath;
+    $f['thumb_path']   = $thumbPath;
+    return $f;
+}, $FRAMES)));
 
 if (empty($FRAMES)) {
-    // Nunca deixa a página quebrar se nenhuma moldura configurada tiver os arquivos
-    // presentes (ex: todos os PNGs/thumbs foram apagados sem querer).
+    // Nunca deixa a página quebrar se nenhuma moldura tiver os arquivos presentes em
+    // nenhuma das duas pastas (real ou exemplo).
     $FRAMES = [[
-        'id' => 'default', 'title' => 'Padrão', 'overlay' => '', 'thumb' => '',
+        'id' => 'default', 'title' => 'Padrão', 'overlay_path' => '', 'thumb_path' => '',
     ]];
 }
 
 $defaultFrame = $FRAMES[0];
+$heroBg = resolve_hero_bg($SITE['hero_bg_image']);
 
 // Payload enxuto pro JS (só o que ele precisa: id + caminho já resolvido do overlay).
 $framesForJs = array_map(function ($f) {
     return [
         'id'      => $f['id'],
-        'overlay' => asset_v('img/frames/' . $f['overlay']),
+        'overlay' => asset_v($f['overlay_path']),
     ];
 }, $FRAMES);
 ?>
@@ -73,8 +88,8 @@ Sou candidato a deputado estadual pelo MDB.">
         <li><span class="num">03</span> Baixe e compartilhe</li>
       </ol>
     </div>
-    <div class="hero-photo" aria-hidden="true" style="background-image:url('<?php echo asset_v($SITE['hero_bg_image']); ?>')"></div>
-    <div class="hero-photo-xs" style="background-image:url('<?php echo asset_v($SITE['hero_bg_image']); ?>')"></div>
+    <div class="hero-photo" aria-hidden="true" style="background-image:url('<?php echo $heroBg ? asset_v($heroBg) : ''; ?>')"></div>
+    <div class="hero-photo-xs" style="background-image:url('<?php echo $heroBg ? asset_v($heroBg) : ''; ?>')"></div>
   </section>
 
   <section class="builder">
@@ -91,7 +106,7 @@ Sou candidato a deputado estadual pelo MDB.">
             </div>
             <div class="drag-hint" id="dragHint">Arraste para ajustar</div>
             <div class="banner" id="avatarBanner">
-              <img id="bannerImg" class="banner-img" src="<?php echo asset_v('img/frames/' . $defaultFrame['overlay']); ?>" alt="">
+              <img id="bannerImg" class="banner-img" src="<?php echo asset_v($defaultFrame['overlay_path']); ?>" alt="">
             </div>
           </div>
         </div>
@@ -117,7 +132,7 @@ Sou candidato a deputado estadual pelo MDB.">
         <div class="frame-options">
           <?php foreach ($FRAMES as $i => $frame): ?>
           <button class="frame-opt<?php echo $i === 0 ? ' active' : ''; ?>" data-frame="<?php echo htmlspecialchars($frame['id']); ?>">
-            <span class="opt-swatch" style="background-image:url('<?php echo asset_v('img/frames/' . $frame['thumb']); ?>')"></span>
+            <span class="opt-swatch" style="background-image:url('<?php echo asset_v($frame['thumb_path']); ?>')"></span>
             <span class="opt-name"><?php echo htmlspecialchars($frame['title']); ?></span>
           </button>
           <?php endforeach; ?>

@@ -5,6 +5,46 @@ Gerador de avatar de apoio a um candidato: o usuário sobe uma foto, escolhe uma
 perfil em redes sociais. Tudo roda no navegador — a foto do usuário nunca sai do
 aparelho dele nem passa por nenhum servidor.
 
+## Configuração inicial (leia antes de customizar)
+
+Os arquivos que você vai editar pra adaptar o projeto pra sua própria campanha —
+`config/frames.php`, `config/site.php`, `img/frames/` e `img/hero-bg.jpg` — **não ficam
+versionados no Git de propósito**. Em vez deles, o repositório guarda versões
+`.example` (`config/frames.example.php`, `config/site.example.php`,
+`img/frames.example/`, `img/hero-bg.example.jpg`), que servem só de modelo/demonstração
+e continuam funcionando prontas assim que você clona o projeto.
+
+Por quê: assim, quando esse repositório receber atualizações (novas funcionalidades,
+correções), você consegue puxar essas mudanças sem risco de conflito ou de perder sua
+própria personalização — o Git nunca toca nos seus arquivos reais, porque eles nem
+fazem parte do histórico dele.
+
+**Pra customizar pro seu candidato/campanha:**
+
+1. Copie os arquivos de config:
+   ```bash
+   cp config/frames.example.php config/frames.php
+   cp config/site.example.php config/site.php
+   ```
+2. Edite `config/frames.php` e `config/site.php` (os reais, que você acabou de criar)
+   com as suas molduras e textos.
+3. Coloque suas próprias imagens em `img/frames/` (molduras) e `img/hero-bg.jpg`
+   (imagem de destaque) — veja os detalhes de cada uma nas seções abaixo.
+
+Se você pular esses passos, o site continua funcionando normalmente usando o conteúdo de
+exemplo (os arquivos `.example`) — é só pra você não ficar com uma página quebrada
+enquanto ainda não customizou nada.
+
+> **Já clonou o projeto antes dessa mudança?** Se o seu clone ainda tem
+> `config/frames.php`, `config/site.php` ou `img/frames/*` sendo rastreados pelo Git
+> (comitados antes de existir o `.gitignore` atual), rode isso uma vez pra pararem de
+> ser rastreados sem apagar os arquivos do disco:
+> ```bash
+> git rm -r --cached config/frames.php config/site.php img/frames img/hero-bg.jpg
+> git commit -m "Para de versionar arquivos de customização local"
+> git push
+> ```
+
 ## Rodando localmente
 
 É um projeto PHP simples, sem dependências (sem Composer, sem build step). Precisa só
@@ -23,16 +63,20 @@ equivalente) e acesse pelo endereço local do seu ambiente.
 
 ```
 avatar-de-apoio/
-├── index.php           página principal (monta o HTML a partir da config)
-├── script.js            toda a lógica: upload de foto, zoom/arraste, geração do PNG final
-├── style.css             estilos
+├── index.php                    página principal (monta o HTML a partir da config)
+├── script.js                     toda a lógica: upload de foto, zoom/arraste, geração do PNG final
+├── style.css                      estilos
 ├── config/
-│   ├── frames.php        <- lista de molduras disponíveis (é aqui que você mexe)
-│   ├── site.php           <- textos e imagem de destaque da página (é aqui também)
-│   └── helpers.php        função de cache-busting automático dos assets
+│   ├── frames.php                <- SEU arquivo real de molduras (fora do git — crie a partir do .example)
+│   ├── frames.example.php         modelo/demonstração versionado, usado como fallback
+│   ├── site.php                  <- SEU arquivo real de textos/imagem (fora do git — crie a partir do .example)
+│   ├── site.example.php           modelo/demonstração versionado, usado como fallback
+│   └── helpers.php                cache-busting + lógica de fallback real → example
 └── img/
-    ├── hero-bg.jpg         imagem de destaque da seção inicial (hero) — configurável
-    └── frames/            artes das molduras (overlay + miniatura de cada uma)
+    ├── hero-bg.jpg                <- SUA imagem de destaque real (fora do git)
+    ├── hero-bg.example.jpg         imagem de exemplo versionada, usada como fallback
+    ├── frames/                    <- SUAS artes de moldura reais (fora do git)
+    └── frames.example/             artes de exemplo versionadas, usadas como fallback
 ```
 
 ## Como adicionar ou remover uma moldura
@@ -108,13 +152,14 @@ sozinho — não precisa (e não deve) bumpar número de versão na mão em luga
 
 ## Contribuindo
 
-Pull requests são bem-vindos. Se for adicionar uma moldura nova, siga o passo a passo
-acima — não precisa editar `index.php`, `script.js` ou `style.css` pra isso.
+Pull requests são bem-vindos. Se for mexer no comportamento/demonstração do projeto em
+si (não numa customização pessoal sua), edite os arquivos `.example` — `config/frames.
+example.php`, `config/site.example.php`, `img/frames.example/`,
+`img/hero-bg.example.jpg` — já que os arquivos reais ficam fora do Git e um PR não
+alcança eles. Pra apenas usar o projeto com sua própria campanha, você não precisa abrir
+PR nenhum: segue os passos de "Configuração inicial" no topo deste README.
 
 ## Licença e uso das imagens
 
 O código (PHP, JS, CSS) deste repositório é livre para reuso — fique à vontade pra
-adaptar a ferramenta pra outra campanha ou projeto. As imagens dentro de `img/` (fotos,
-artes de campanha, logotipos) **não** estão cobertas por essa liberdade: são material de
-campanha e seguem os direitos de quem as produziu. Se for reaproveitar o projeto, troque
-essas imagens pelas suas.
+adaptar a ferramenta pra outra campanha ou projeto.
