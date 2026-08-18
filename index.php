@@ -63,14 +63,11 @@ $framesForJs = array_map(function ($f) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?php echo asset_v('style.css'); ?>">
-<meta property="og:image" content="https://eduardobotelho.com.br/avatar/img/bg-botelho.jpg?v=2">
+<meta property="og:image" content="">
     <meta property="og:image:width" content="1000">
     <meta property="og:image:height" content="1000">
-    <meta property="og:title" content="Sua foto com Botelho | Botelho 15650">
-    <meta property="og:description" content="Nasci em Livramento, cresci em Cuiabá e aprendi cedo, na roça, na feira e no estudo, o valor do trabalho.
-Carrego comigo a fé, a família e o amor por Mato Grosso.
-Sou candidato a deputado estadual pelo MDB.">
-    <meta property="og:url" content="https://eduardobotelho.com.br/avatar">
+    <meta property="og:title" content="<?php echo $SITE['title']; /* campo permite <br>, ver config/site.php */ ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($SITE['lede']); ?>">
     <meta property="og:type" content="website">
 </head>
 <body>
